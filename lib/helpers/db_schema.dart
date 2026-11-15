@@ -152,7 +152,7 @@ const sqlInitScript = [
   '''INSERT INTO settings(key, value, type) VALUES (
       '$addSampleChainsOnBootSettingKey', 
       '$trueSettingValue',
-      '$settingDataTypeHiddenBool'
+      '$settingDataTypeBool'
     )
   ''',
 ];

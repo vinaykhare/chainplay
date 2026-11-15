@@ -1,5 +1,6 @@
 import 'package:chain_activities/helpers/constants.dart';
 import 'package:chain_activities/models/chain_list.dart';
+import 'package:chain_activities/screens/chain_list_screen.dart';
 
 import 'package:chain_activities/widgets/db_settings.dart';
 
@@ -81,30 +82,32 @@ class _FirstBootScreenState extends State<FirstBootScreen> {
             style: Theme.of(context).textTheme.headlineLarge,
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(children: [
-            Expanded(
-              child: Text(
-                "Add Sample Chains at Start",
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-            Switch(
-              value: addSampleChains,
-              onChanged: (value) async {
-                setState(() {
-                  addSampleChains = value;
-                });
-                await chainList.setSetting(
-                  addSampleChainsOnBootSettingKey,
-                  value ? trueSettingValue : falseSettingValue,
-                  settingDataTypeBool,
-                );
-              },
-            )
-          ]),
-        ),
+
+        // Padding(
+        //   padding: const EdgeInsets.symmetric(horizontal: 20),
+        //   child: Row(children: [
+        //     Expanded(
+        //       child: Text(
+        //         "Add Sample Chains at Start",
+        //         style: Theme.of(context).textTheme.titleMedium,
+        //       ),
+        //     ),
+        //     Switch(
+        //       value: addSampleChains,
+        //       onChanged: (value) async {
+        //         setState(() {
+        //           addSampleChains = value;
+        //         });
+        //         await chainList.setSetting(
+        //           addSampleChainsOnBootSettingKey,
+        //           value ? trueSettingValue : falseSettingValue,
+        //           settingDataTypeBool,
+        //         );
+        //       },
+        //     )
+        //   ]),
+        // ),
+
         // SwitchListTile(
         //   value: addSampleChains,
         //   onChanged: (value) async {
@@ -126,7 +129,7 @@ class _FirstBootScreenState extends State<FirstBootScreen> {
         //     style: Theme.of(context).textTheme.labelSmall,
         //   ),
         // ),
-        const SizedBox(height: 150, child: DbSettings()),
+        SizedBox(height: appHeight * 0.5, child: DbSettings()),
       ],
     );
 
@@ -138,10 +141,15 @@ class _FirstBootScreenState extends State<FirstBootScreen> {
           size: 35,
         ),
         onPressed: () async {
-          if (addSampleChains) {
+          NavigatorState nav = Navigator.of(context);
+          if (chainList
+                  .getSettingByKey(addSampleChainsOnBootSettingKey)
+                  .value ==
+              trueSettingValue) {
             await chainList.loadSampleChainsFromAssets();
           }
           await chainList.setSetting(showHelpOnNextBootKey, falseSettingValue);
+          nav.pushReplacementNamed(ChainListScreen.routename);
         },
         label: const Text("Let's Chain & Play!"),
       ),

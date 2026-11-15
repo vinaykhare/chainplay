@@ -6,7 +6,6 @@ import 'package:chain_activities/helpers/common_ui.dart';
 import 'package:chain_activities/helpers/constants.dart';
 import 'package:chain_activities/helpers/notification_helper.dart';
 import 'package:chain_activities/widgets/cat_button.dart';
-import 'package:chain_activities/widgets/show_banner_ad.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:chain_activities/helpers/content_transformer.dart';
@@ -222,7 +221,7 @@ class _PlayWaitActivityState extends State<PlayWaitActivity> {
                     ),
                     if (playScreenType != systemEndActivityInDB)
                       Text(
-                        "will compelte\n$timeLeft\n${(hours != 0 || minutes != 0) && seconds != 0 ? 'and' : ''}",
+                        "will complete\n$timeLeft\n${(hours != 0 || minutes != 0) && seconds != 0 ? 'and' : ''}",
                         style: Theme.of(context).textTheme.headlineSmall,
                         textAlign: TextAlign.center,
                       ),
@@ -351,22 +350,22 @@ class _PlayWaitActivityState extends State<PlayWaitActivity> {
                         ),
                       ),
                     // if (orientation == Orientation.portrait)
-                    Container(
-                      margin: const EdgeInsets.all(5),
-                      padding: const EdgeInsets.only(bottom: 5),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        color: Theme.of(context).cardColor,
-                      ),
-                      child: const ShowBannerAd(),
-                    ),
+                    // Container(
+                    //   margin: const EdgeInsets.all(5),
+                    //   padding: const EdgeInsets.only(bottom: 5),
+                    //   decoration: BoxDecoration(
+                    //     borderRadius: BorderRadius.circular(20),
+                    //     color: Theme.of(context).cardColor,
+                    //   ),
+                    //   child: const ShowBannerAd(),
+                    // ),
                   ],
                 ),
               );
               Widget activityImage = screenImage == null || screenImage == ""
                   ? Image.asset(
                       assetMap['logoImage']!,
-                      fit: BoxFit.cover,
+                      fit: BoxFit.scaleDown,
                       //height: appHeight * 0.45,
                     )
                   : screenImage!.startsWith("http")
@@ -374,22 +373,23 @@ class _PlayWaitActivityState extends State<PlayWaitActivity> {
                           placeholder: assetMap["logoImage"]!,
                           image: screenImage!,
                           // height: appHeight * 0.45,
-                          fit: BoxFit.cover,
+                          fit: BoxFit.scaleDown,
                           imageErrorBuilder: (context, error, stackTrace) =>
                               Image.asset(
                             assetMap['logoImage']!,
-                            fit: BoxFit.cover,
+                            fit: BoxFit.scaleDown,
                           ),
                         )
                       : Image.file(
                           File(screenImage!),
                           // height: appHeight * 0.45,
-                          fit: BoxFit.cover,
+                          fit: BoxFit.none,
                         );
               Widget activityImageFrame = Container(
                 margin: const EdgeInsets.all(5),
                 width: appWidth,
                 child: Stack(
+                  alignment: AlignmentGeometry.bottomCenter,
                   children: [
                     Center(
                       child: activityImage,
@@ -406,7 +406,7 @@ class _PlayWaitActivityState extends State<PlayWaitActivity> {
                               Icons.screen_rotation,
                             ),
                             onPressed: null,
-                            label: Text("Presentaion Mode")),
+                            label: Text("Max Screen in Landscape Mode")),
                       ),
                   ],
                 ),
