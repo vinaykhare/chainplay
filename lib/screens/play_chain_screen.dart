@@ -42,7 +42,6 @@ class _PlayChainState extends State<PlayChain> {
     dynamic popResponse;
     bool orientationLandScape = isLandScape;
     NavigatorState nav = Navigator.of(context);
-    await chainList.loadInterstitialAd();
     for (invokeCounter = 0;
         invokeCounter < chain.activities.length;
         invokeCounter++) {
@@ -200,9 +199,9 @@ class _PlayChainState extends State<PlayChain> {
             playTheChain();
           }
         } else {
-          if (chainList.interstitialAd != null) {
-            await chainList.interstitialAd!.show();
-          }
+          // if (chainList.interstitialAd != null) {
+          //   await chainList.interstitialAd!.show();
+          // }
         }
       }
       //nav.pop();
@@ -272,19 +271,19 @@ class _PlayChainState extends State<PlayChain> {
   }
 
   Future<bool> onPopOut() async {
-    await chainList.loadInterstitialAd();
-    if (chainList.interstitialAd != null) {
-      await chainList.interstitialAd!.show();
-      await chainList.interstitialAd!.dispose();
-    }
-    chainList.interstitialAd = null;
+    // await chainList.loadInterstitialAd();
+    // if (chainList.interstitialAd != null) {
+    //   await chainList.interstitialAd!.show();
+    //   await chainList.interstitialAd!.dispose();
+    // }
+    // chainList.interstitialAd = null;
     return true;
   }
 
   @override
   void dispose() {
     super.dispose();
-    chainList.disposeAds();
+    // chainList.disposeAds();
     // SystemChrome.setPreferredOrientations(
     //   [
     //     DeviceOrientation.portraitUp,

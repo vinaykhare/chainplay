@@ -5,7 +5,6 @@ import 'package:chain_activities/models/chain_list.dart';
 import 'package:chain_activities/widgets/chain_list_item.dart';
 // import 'package:chain_activities/widgets/chain_tile_help.dart';
 import 'package:chain_activities/widgets/home_controls_help.dart';
-import 'package:chain_activities/widgets/show_banner_ad.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -87,15 +86,13 @@ class _ListOfChainsState extends State<ListOfChains> {
                         },
                         child: Text(
                           "All Chains",
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleSmall!
-                              .copyWith(
-                                fontWeight:
-                                    showFavorites == false && showRunning == false
+                          style:
+                              Theme.of(context).textTheme.titleSmall!.copyWith(
+                                    fontWeight: showFavorites == false &&
+                                            showRunning == false
                                         ? FontWeight.bold
                                         : FontWeight.normal,
-                              ),
+                                  ),
                         ),
                       ),
                       TextButton(
@@ -107,15 +104,13 @@ class _ListOfChainsState extends State<ListOfChains> {
                         },
                         child: Text(
                           "Running Chains",
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleSmall!
-                              .copyWith(
-                                fontWeight:
-                                    showFavorites == false && showRunning == true
+                          style:
+                              Theme.of(context).textTheme.titleSmall!.copyWith(
+                                    fontWeight: showFavorites == false &&
+                                            showRunning == true
                                         ? FontWeight.bold
                                         : FontWeight.normal,
-                              ),
+                                  ),
                         ),
                       ),
                       TextButton(
@@ -127,15 +122,13 @@ class _ListOfChainsState extends State<ListOfChains> {
                         },
                         child: Text(
                           "Favorite Chains",
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleSmall!
-                              .copyWith(
-                                fontWeight:
-                                    showFavorites == true && showRunning == false
+                          style:
+                              Theme.of(context).textTheme.titleSmall!.copyWith(
+                                    fontWeight: showFavorites == true &&
+                                            showRunning == false
                                         ? FontWeight.bold
                                         : FontWeight.normal,
-                              ),
+                                  ),
                         ),
                       ),
                     ],
@@ -279,17 +272,17 @@ class _ListOfChainsState extends State<ListOfChains> {
           //   ],
           // ),
         ),
-        const Divider(),
-        if (widget.showAd == null || widget.showAd == true)
-          Container(
-            margin: const EdgeInsets.all(5),
-            //padding: const EdgeInsets.only(bottom: 5),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: Theme.of(context).cardColor,
-            ),
-            child: const ShowBannerAd(),
-          ),
+        // const Divider(),
+        // if (widget.showAd == null || widget.showAd == true)
+        //   Container(
+        //     margin: const EdgeInsets.all(5),
+        //     //padding: const EdgeInsets.only(bottom: 5),
+        //     decoration: BoxDecoration(
+        //       borderRadius: BorderRadius.circular(20),
+        //       color: Theme.of(context).cardColor,
+        //     ),
+        //     child: const ShowBannerAd(),
+        //   ),
       ],
     );
   }

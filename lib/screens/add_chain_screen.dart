@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:chain_activities/helpers/common_ui.dart';
 import 'package:chain_activities/helpers/key_helper.dart';
 import 'package:chain_activities/screens/chain_list_screen.dart';
-import 'package:chain_activities/widgets/show_banner_ad.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
@@ -117,8 +116,7 @@ class _AddChainScreenState extends State<AddChainScreen> {
   Future<void> pasteImageLink() async {
     String? text;
     try {
-      final ClipboardData? data =
-          await Clipboard.getData(Clipboard.kTextPlain);
+      final ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
       text = data?.text?.trim();
     } catch (e) {
       text = null;
@@ -969,8 +967,7 @@ class _AddChainScreenState extends State<AddChainScreen> {
                             child: Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: InkWell(
-                                onTap: () =>
-                                    Navigator.of(context).pop("local"),
+                                onTap: () => Navigator.of(context).pop("local"),
                                 child: Row(
                                   children: [
                                     SizedBox(
@@ -1078,8 +1075,7 @@ class _AddChainScreenState extends State<AddChainScreen> {
             // ),
           ],
         ),
-        if (activityFormErrorString == "" &&
-            activityImageController.text != "")
+        if (activityFormErrorString == "" && activityImageController.text != "")
           InkWell(
             onTap: () async {
               await showDialog(
@@ -1178,23 +1174,23 @@ class _AddChainScreenState extends State<AddChainScreen> {
               //   }
               // }
             },
-                  // validator: (imagePath) {
-                  //   String? validationError;
-                  //   try {
-                  //     if (imagePath != null && imagePath != "") {
-                  //       if (imagePath.startsWith("http")) {
-                  //         Uri.parse(imagePath);
-                  //       } else if (!File(imagePath).existsSync()) {
-                  //         activityImageController.text = "";
-                  //         validationError = "Invalid File Path";
-                  //       }
-                  //     }
-                  //     return validationError;
-                  //   } catch (exception) {
-                  //     return "Invalid URL";
-                  //   }
-                  // },
-                ),
+            // validator: (imagePath) {
+            //   String? validationError;
+            //   try {
+            //     if (imagePath != null && imagePath != "") {
+            //       if (imagePath.startsWith("http")) {
+            //         Uri.parse(imagePath);
+            //       } else if (!File(imagePath).existsSync()) {
+            //         activityImageController.text = "";
+            //         validationError = "Invalid File Path";
+            //       }
+            //     }
+            //     return validationError;
+            //   } catch (exception) {
+            //     return "Invalid URL";
+            //   }
+            // },
+          ),
         ),
         Container(
           decoration: BoxDecoration(
@@ -1558,15 +1554,15 @@ class _AddChainScreenState extends State<AddChainScreen> {
                         ),
                       ),
                     ),
-                    Container(
-                      margin: const EdgeInsets.all(5),
-                      padding: const EdgeInsets.only(bottom: 5),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        color: Theme.of(context).cardColor,
-                      ),
-                      child: const ShowBannerAd(),
-                    ),
+                    // Container(
+                    //   margin: const EdgeInsets.all(5),
+                    //   padding: const EdgeInsets.only(bottom: 5),
+                    //   decoration: BoxDecoration(
+                    //     borderRadius: BorderRadius.circular(20),
+                    //     color: Theme.of(context).cardColor,
+                    //   ),
+                    //   child: const ShowBannerAd(),
+                    // ),
                     if ((addingDurationToActivity || addingImageToActivity) &&
                         tempChain.title.isNotEmpty)
                       Container(

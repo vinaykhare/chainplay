@@ -4,7 +4,6 @@ import 'package:chain_activities/models/chain_list.dart';
 import 'package:chain_activities/screens/add_chain_screen.dart';
 import 'package:chain_activities/screens/settings_screen.dart';
 import 'package:chain_activities/screens/view_chain_screen.dart';
-import 'package:chain_activities/widgets/show_banner_ad.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:chain_activities/screens/chain_list_screen.dart';
@@ -125,8 +124,8 @@ class AppDrawer extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    const Divider(),
-                    const ShowBannerAd(),
+                    // const Divider(),
+                    // const ShowBannerAd(),
                     const Divider(),
                     ListTile(
                       leading: const Icon(Icons.settings),

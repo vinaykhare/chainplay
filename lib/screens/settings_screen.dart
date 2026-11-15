@@ -1,7 +1,6 @@
 import 'package:chain_activities/helpers/constants.dart';
 import 'package:chain_activities/screens/chain_list_screen.dart';
 import 'package:chain_activities/widgets/db_settings.dart';
-import 'package:chain_activities/widgets/show_banner_ad.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:chain_activities/models/chain_list.dart';
@@ -164,7 +163,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           Expanded(
                             child: DbSettings(),
                           ),
-                          const ShowBannerAd(),
+                          // const ShowBannerAd(),
                         ],
                       ),
                     ),
@@ -269,7 +268,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Expanded(
                       child: DbSettings(),
                     ),
-                    const ShowBannerAd(),
+                    // const ShowBannerAd(),
                     AppBar(
                       centerTitle: true,
                       title: const Text("Settings"),
