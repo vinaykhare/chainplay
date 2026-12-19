@@ -1563,6 +1563,20 @@ class _AddChainScreenState extends State<AddChainScreen> {
                     //   ),
                     //   child: const ShowBannerAd(),
                     // ),
+                    if (activityFormErrorString != "")
+                      Semantics(
+                        label: "Activity Form Error Message",
+                        child: Text(
+                          activityFormErrorString,
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelSmall!
+                              .copyWith(
+                                  color: Theme.of(context).colorScheme.error),
+                          // style: TextStyle(color: Theme.of(context).colorScheme.error),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
                     if ((addingDurationToActivity || addingImageToActivity) &&
                         tempChain.title.isNotEmpty)
                       Container(
